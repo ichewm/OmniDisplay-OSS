@@ -1,0 +1,3 @@
+#include "Version.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = io.omnidisplay.app
+#include? "Mac.local.xcconfig"

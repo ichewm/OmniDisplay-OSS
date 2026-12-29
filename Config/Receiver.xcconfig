@@ -1,0 +1,3 @@
+#include "Version.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = org.example.omnidisplay.receiver
+#include? "Receiver.local.xcconfig"

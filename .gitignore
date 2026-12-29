@@ -1,0 +1,59 @@
+# Xcode
+*.xcodeproj
+!*.xcodeproj/project.pbxproj
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Swift Package Manager
+.build/
+Package.resolved
+
+# CocoaPods / Carthage
+Pods/
+Carthage/
+
+# macOS
+.DS_Store
+*.dSYM
+*.swp
+*~
+
+# IDE
+.idea/
+.vscode/
+
+# 敏感信息（证书/密钥/配对数据）
+*.p12
+*.pem
+*.mobileprovision
+*.cer
+
+# 构建产物
+*.app
+*.ipa
+*.icns
+
+# 临时文件
+*.log
+/tmp/
+*.tmp
+
+# 本地配置
+*.local
+.env
+tests/__pycache__/
+
+*.local.xcconfig
+
+# Other local signing and diagnostic artifacts
+*.key
+*.pfx
+*.provisionprofile
+*.xcarchive/
+*.xcresult/
+*.ips
+*.crash
+.env.*
+__pycache__/

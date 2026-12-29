@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security reports · 安全问题私密反馈
+    url: https://github.com/ichewm/OmniDisplay-OSS/security/policy
+    about: Read the private reporting instructions before sharing details. 请勿公开漏洞细节。

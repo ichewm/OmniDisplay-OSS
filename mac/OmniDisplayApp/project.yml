@@ -1,0 +1,28 @@
+name: OmniDisplayApp
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: '13.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.9'
+targets:
+  OmniDisplayApp:
+    configFiles:
+      Debug: ../../Config/Mac.xcconfig
+      Release: ../../Config/Mac.xcconfig
+    platform: macOS
+    settings:
+      base:
+        ENABLE_APP_SANDBOX: false
+        ENABLE_HARDENED_RUNTIME: false
+        INFOPLIST_FILE: OmniDisplayApp/Info.plist
+        PRODUCT_NAME: OmniDisplay
+        SUPPORTS_MACCATALYST: false
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_MODE
+    sources:
+    - path: OmniDisplayApp
+    - excludes:
+      - main.swift
+      path: ../OmniDisplayAgent/Sources/OmniDisplayAgent
+    type: application

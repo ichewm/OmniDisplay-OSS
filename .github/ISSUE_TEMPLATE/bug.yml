@@ -1,0 +1,42 @@
+name: Bug report · 问题反馈
+description: Report a reproducible problem with the display, connection, or input.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow the [private reporting instructions](https://github.com/ichewm/OmniDisplay-OSS/security/policy). Never include raw logs, screen content, certificates, IDs, addresses, keys or device names.
+        安全问题请走私密渠道。请勿上传原始日志、屏幕内容、证书、设备标识、地址、密钥或设备名。
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and hardware · 版本与硬件
+      description: Mac chip, macOS, receiver model, iPadOS or iOS, Xcode and revision on both ends. Omit serial numbers.
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection · 连接方式
+      options:
+        - Wi-Fi
+        - USB
+        - Switching between Wi-Fi and USB
+        - Before pairing or during build
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Include orientation, sleep or wake, and cable changes if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior · 预期与实际结果
+      description: Include frequency, recovery steps and any short, redacted error message.
+    validations:
+      required: true
