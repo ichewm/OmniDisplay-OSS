@@ -1,14 +1,20 @@
 # OmniDisplay 中文安装与排障
 
+[在线拖动窗口体验](https://ichewm.github.io/OmniDisplay-OSS/?lang=zh#demo) · [English setup](06-quickstart.md) · [项目首页](../README.md)
+
 用 iPad 作为 Mac 扩展屏。两端从同一份源码构建，先在可信局域网配对，再接 USB 数据线。此版本不提供预签名安装包。项目采用 [MIT 许可证](../LICENSE)。
+
+[![Mac 与 iPad 并排显示山景，点击体验拖动窗口](site/display.svg)](https://ichewm.github.io/OmniDisplay-OSS/?lang=zh#demo)
 
 ## 1. 准备工具
 
 准备 Xcode 和命令行工具、macOS 与 iOS SDK、XcodeGen 及 Python 3。Python 用于测试脚本。本次构建使用 Xcode 27.2 和 XcodeGen 2.46.0。项目部署目标是 macOS 13 与 iPadOS 17，最低版本仍需真机验证。虚拟屏依赖私有 API，升级系统后可能需要适配。
 
-先打开一次 Xcode 完成组件安装。使用 Homebrew 时可以执行 `brew install xcodegen`。然后从项目根目录生成两个工程。
+先打开一次 Xcode 完成组件安装。使用 Homebrew 时可以执行 `brew install xcodegen`。可以用下面的命令获取源码并生成两个工程。如果已经[下载源码压缩包](https://github.com/ichewm/OmniDisplay-OSS/archive/refs/heads/main.zip)，解压后在项目根目录只执行最后一行。
 
 ```bash
+git clone https://github.com/ichewm/OmniDisplay-OSS.git
+cd OmniDisplay-OSS
 bash tools/setup.sh
 ```
 

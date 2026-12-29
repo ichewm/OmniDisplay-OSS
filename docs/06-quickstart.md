@@ -1,6 +1,6 @@
 # Build and pair OmniDisplay
 
-[中文安装与排障](quickstart-zh.md)
+[Interactive demo](https://ichewm.github.io/OmniDisplay-OSS/?lang=en#demo) · [中文安装与排障](quickstart-zh.md)
 
 Run commands from the repository root. Install full Xcode with the macOS and iOS SDKs, open it once to finish component setup, then install [XcodeGen](https://github.com/yonaskolb/XcodeGen). With Homebrew, use `brew install xcodegen`. Python 3 is needed for the tests.
 

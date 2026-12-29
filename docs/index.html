@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn your iPad into a second Mac display over USB or Wi-Fi. Try the interactive demo and build OmniDisplay from source."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta property="og:title" content="OmniDisplay · A second Mac display on your iPad" />
+    <meta
+      property="og:description"
+      content="Move a window onto your iPad. Drag, scroll and right-click with touch. Free to build from source."
+    />
+    <meta property="og:image" content="https://ichewm.github.io/OmniDisplay-OSS/media/handoff.gif" />
+    <title>OmniDisplay · A second Mac display on your iPad</title>
+    <link rel="icon" href="site/mark.svg" />
+    <link rel="stylesheet" href="site/style.css" />
+    <script defer src="site/demo.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" class="symbols">
+      <defs>
+        <clipPath id="desktops" clipPathUnits="objectBoundingBox">
+          <rect x=".03833" y=".05078" width=".535" height=".70508" rx=".004" />
+          <rect x=".62666" y=".31055" width=".33167" height=".58203" rx=".016" />
+        </clipPath>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 5V4a1 1 0 0 0-1-1H5A2 2 0 0 0 3 5v10a1 1 0 0 0 1 1h1" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="./"><img src="site/mark.svg" width="34" height="34" alt="" />OmniDisplay</a>
+      <nav>
+        <a href="#demo" data-zh="体验">Demo</a>
+        <a href="#guide" data-zh="使用方法">How it works</a>
+        <a href="#setup" data-zh="安装">Setup</a>
+      </nav>
+      <div class="actions">
+        <button id="language" type="button" lang="zh">中文</button>
+        <a class="github" href="https://github.com/ichewm/OmniDisplay-OSS"
+          >GitHub <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <a class="edition" href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/CHANGELOG.md"
+          ><i></i> <span data-zh="0.10 · 开源预览版">0.10 · Open source preview</span>
+          <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <h1>
+          <span data-zh="把 Mac 的桌面">Give your Mac</span> <em data-zh="延伸到 iPad。">more room.</em>
+        </h1>
+        <p
+          class="intro"
+          data-zh="通过 USB 或 Wi-Fi 把 iPad 变成第二块屏幕。直接用手指拖动窗口、滚动页面和点按右键。"
+        >
+          Use your iPad as a second display over USB or Wi-Fi. Move a window across, then drag, scroll and
+          right-click with touch.
+        </p>
+        <div class="ctas">
+          <a class="primary" href="#setup"
+            ><span data-zh="从源码安装">Build from source</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <a href="#demo" data-zh="试试拖动窗口 ↓">Try the demo ↓</a>
+        </div>
+        <div id="demo">
+          <div class="stage">
+            <img src="site/display.svg" width="1200" height="512" alt="Mac + iPad" draggable="false" />
+            <div class="planes">
+              <div class="window" aria-hidden="true">
+                <div class="chrome"><i></i><i></i><i></i><span>Field Notes</span></div>
+                <div class="note">
+                  <span data-zh="旅行手记  /  01">TRAVEL JOURNAL &nbsp; / &nbsp; 01</span>
+                  <strong data-zh="湖畔徒步">The lakeside trail</strong>
+                  <div class="lines"></div>
+                  <div class="palette"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <svg class="pointer" viewBox="0 0 26 34">
+                  <path d="M2 2v25l6-6 5 11 5-3-5-10h10z" fill="#152522" stroke="white" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <button id="move" type="button">
+              <span data-zh="移到 iPad">Move to iPad</span>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <span class="hint" data-zh="交互模拟 · 拖动便签，或点按钮切换屏幕"
+              >Interactive demo · Drag the note or use the button</span
+            >
+          </div>
+          <noscript>Enable JavaScript for the interactive demo. Both setup guides are linked below.</noscript>
+        </div>
+      </section>
+      <section id="guide">
+        <div class="guide-inner">
+          <div class="explain">
+            <div class="eyebrow" data-zh="使用方法">HOW IT WORKS</div>
+            <h2 data-zh="各有一块屏。">Two screens. One workspace.</h2>
+            <p data-zh="把文档放到 iPad，给 Mac 上的编辑器留出空间。也可以一边演示，一边在另一块屏幕看提词。">
+              Keep a reference open beside your editor, put your speaker notes on the iPad, or give a preview
+              window a screen of its own.
+            </p>
+            <details open>
+              <summary data-zh="01　排列两块屏幕">01　Arrange your screens</summary>
+              <p
+                data-zh="启动 Mac 菜单栏里的服务。配对后，点「排列显示器」，按实际位置摆放虚拟屏。把窗口拖过对应的屏幕边缘。"
+              >
+                Start the Mac service. After pairing, choose 排列显示器 to position the extra display beside
+                your Mac. Drag a window across that edge.
+              </p>
+            </details>
+            <details>
+              <summary data-zh="02　用手指操作窗口">02　Use touch on the iPad</summary>
+              <p
+                data-zh="单指点按或拖动，双指滑动滚动，双指轻点右键。恢复画面时触控会暂停，重新出画面后再开始拖动。"
+              >
+                Tap or drag with one finger. Scroll with two fingers or tap with both for a right-click. If
+                the picture pauses, touch waits for a fresh image.
+              </p>
+            </details>
+            <details>
+              <summary data-zh="03　在 USB 与 Wi-Fi 之间切换">03　Switch between USB and Wi-Fi</summary>
+              <p
+                data-zh="首次在可信局域网配对，选择「允许并记住」。插上已信任的数据线会自动使用 USB，拔线后切回可用的 Wi-Fi。"
+              >
+                Choose 允许并记住 (Allow &amp; Remember) on a trusted LAN. Plug in a trusted USB data cable to
+                switch automatically. Unplug to return to available Wi-Fi.
+              </p>
+            </details>
+            <details>
+              <summary data-zh="04　停止服务或退出">04　Stop the display</summary>
+              <p data-zh="「停止服务」移除扩展屏并保留菜单。「退出」会先确认屏幕已注销，再关闭 Mac 应用。">
+                停止服务 removes the virtual display and keeps the menu. 退出 checks that the display is gone
+                before closing the Mac app.
+              </p>
+            </details>
+          </div>
+          <figure>
+            <img src="media/menu.png" alt="OmniDisplay macOS menu" width="640" height="1000" loading="lazy" />
+            <figcaption data-zh="Mac 菜单面板 · 示例数据">Mac menu · Sample data</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="setup">
+        <div class="eyebrow" data-zh="准备安装">GET STARTED</div>
+        <h2 data-zh="从同一份源码构建两端。">One checkout, two apps.</h2>
+        <p
+          data-zh="需要完整的 Xcode、macOS 和 iOS SDK、XcodeGen。项目面向 macOS 13 和 iPadOS 17 起的设备。提供源码，需要使用自己的开发团队为 iPad 签名。"
+        >
+          Bring Xcode with both SDKs and XcodeGen. The targets are macOS 13+ and iPadOS 17+. This is a source
+          build. Sign the receiver with your own development team in Xcode.
+        </p>
+        <div class="terminal">
+          <pre><code>git clone https://github.com/ichewm/OmniDisplay-OSS.git
+cd OmniDisplay-OSS
+bash tools/setup.sh</code></pre>
+          <button id="copy-command" aria-live="polite" type="button">
+            <svg aria-hidden="true"><use href="#copy" /></svg><span data-zh="复制">Copy</span>
+          </button>
+        </div>
+        <div class="guides">
+          <a
+            class="primary"
+            id="setup-link"
+            href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/docs/06-quickstart.md"
+            ><span data-zh="中文安装与排障">Open setup guide</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <a
+            href="https://github.com/ichewm/OmniDisplay-OSS/archive/refs/heads/main.zip"
+            data-zh="下载源码 ZIP ↓"
+            >Download source ZIP ↓</a
+          >
+        </div>
+        <p
+          class="notice"
+          data-zh="已在 Apple 芯片 Mac 和第九代 iPad 上测试。最低系统版本仍待验证。应用使用私有显示 API，系统更新可能影响兼容性。只在可信网络配对，授权的设备能查看虚拟屏并控制 Mac 指针。"
+        >
+          Tested on Apple silicon and a ninth-generation iPad. Minimum OS versions still need testing. Private
+          display APIs can change with macOS updates. Pair on trusted networks only. An approved device can
+          view the virtual screen and control the pointer.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="./"><img src="site/mark.svg" alt="" width="26" height="26" />OmniDisplay</a>
+      <a href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/docs/architecture.md" data-zh="架构"
+        >Architecture</a
+      >
+      <a href="https://github.com/ichewm/OmniDisplay-OSS/issues" data-zh="问题反馈">Issues</a>
+      <a href="https://github.com/ichewm/OmniDisplay-OSS/security/policy" data-zh="安全说明">Security</a>
+      <a href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/LICENSE">MIT © ichewm</a>
+    </footer>
+  </body>
+</html>
