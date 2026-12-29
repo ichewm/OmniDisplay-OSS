@@ -5,17 +5,25 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS build host
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-latest
+        default: macos-26-intel
 
 permissions:
   contents: read
 
 concurrency:
-  group: source-${{ github.ref }}
+  group: source-${{ github.ref }}-${{ inputs.runner || 'macos-26-intel' }}
   cancel-in-progress: true
 
 jobs:
   check:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
