@@ -168,7 +168,7 @@ swiftc -j 4 -swift-version 5 -D PAIRING_TESTS -o "$T/unit" "${core[@]}" "$T/main
     cat "$T/compile.log"; exit 1
 }
 OMNIDISPLAY_LOG="$T/unit.log" "$T/unit"
-pass "static replay produces IDR and fresh SPS/PPS (3 runs)"
+pass "first frame and replay deliver IDR and fresh SPS/PPS (3 default + 3 software runs)"
 
 # Exercise AppKit's nested termination loop without starting a second service.
 python3 - "$A/AppDelegate.swift" "$T/AppDelegate.swift" <<'PY'

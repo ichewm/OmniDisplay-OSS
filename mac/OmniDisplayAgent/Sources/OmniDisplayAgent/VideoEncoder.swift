@@ -20,6 +20,7 @@ final class VideoEncoder {
 
     private var session: VTCompressionSession?
     private let lock = NSLock()
+    private var drainAfterSubmit = false
     private var seq: UInt32 = 0
     private var forceKeyNext = false
     /// Last frame (SCK delivers no new frames on a static screen; re-submitting it produces an immediate keyframe when re-entering a stream).
@@ -30,7 +31,7 @@ final class VideoEncoder {
     final class Ctx { let encoder: VideoEncoder; init(_ e: VideoEncoder) { encoder = e } }
     private var ctx: Ctx?
 
-    func start(width: Int, height: Int, fps: Int, bitrate: Int) throws {
+    func start(width: Int, height: Int, fps: Int, bitrate: Int, allowHardware: Bool = true) throws {
         let ctx = Ctx(self)
         self.ctx = ctx
         lock.lock(); defer { lock.unlock() }
@@ -43,7 +44,7 @@ final class VideoEncoder {
         let status = VTCompressionSessionCreate(
             allocator: nil, width: Int32(width), height: Int32(height),
             codecType: kCMVideoCodecType_H264,
-            encoderSpecification: nil,
+            encoderSpecification: [kVTVideoEncoderSpecification_EnableHardwareAcceleratedVideoEncoder: allowHardware] as CFDictionary,
             imageBufferAttributes: attrs as CFDictionary,
             compressedDataAllocator: nil,
             outputCallback: { refCon, frameID, status, _, sampleBuffer in
@@ -68,6 +69,17 @@ final class VideoEncoder {
         ]
         VTSessionSetProperties(session, propertyDictionary: props as CFDictionary)
         VTCompressionSessionPrepareToEncodeFrames(session)
+
+        // Software H.264 may keep a whole burst until another frame arrives.
+        // A static desktop may never produce one. Some software encoders also
+        // omit the hardware flag, so only confirmed hardware stays pipelined.
+        var hardware: CFTypeRef?
+        let result = withUnsafeMutablePointer(to: &hardware) { value in
+            VTSessionCopyProperty(session, key: kVTCompressionPropertyKey_UsingHardwareAcceleratedVideoEncoder,
+                                  allocator: nil, valueOut: value)
+        }
+        drainAfterSubmit = result != noErr || (hardware as? Bool) != true
+        AgentLog.shared.info("enc", "H.264 drainAfterSubmit=\(drainAfterSubmit) hardwareQuery=\(result)")
     }
 
     func stop() {
@@ -135,6 +147,14 @@ final class VideoEncoder {
             forceKeyNext = true
             Metrics.shared.bump("enc_submit_failed")
             AgentLog.shared.warn("enc", "submission failed seq=\(currentSeq) status=\(status)")
+            return
+        }
+        guard drainAfterSubmit else { return }
+        let completion = VTCompressionSessionCompleteFrames(session, untilPresentationTimeStamp: .invalid)
+        if completion != noErr {
+            forceKeyNext = true
+            Metrics.shared.bump("enc_drain_failed")
+            AgentLog.shared.warn("enc", "frame completion failed seq=\(currentSeq) status=\(completion)")
         }
     }
 

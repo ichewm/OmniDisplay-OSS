@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.10 · Build 22
+
+- Fix a stall when the Mac uses software H.264 encoding. A static desktop can now deliver the first picture and requested keyframes without waiting for more screen changes. Confirmed hardware encoding stays asynchronous.
+
 ### 0.10 · Build 21
 
 This source preview pairs a Mac menu app with an iPad receiver. Build both from the same revision.

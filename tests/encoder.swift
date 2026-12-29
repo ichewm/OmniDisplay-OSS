@@ -21,7 +21,7 @@ for n in 0..<CVPixelBufferGetPlaneCount(img) {
     memset(CVPixelBufferGetBaseAddressOfPlane(img,n), n == 0 ? 80 : 128, CVPixelBufferGetBytesPerRowOfPlane(img,n)*CVPixelBufferGetHeightOfPlane(img,n))
 }
 CVPixelBufferUnlockBaseAddress(img, [])
-for attempt in 1...3 {
+func verifyReplay(allowHardware: Bool, attempt: Int) throws {
     let enc = VideoEncoder()
     let sem = DispatchSemaphore(value:0)
     var configs = 0
@@ -39,9 +39,14 @@ for attempt in 1...3 {
         }
         sem.signal()
     }
-    try enc.start(width:1024,height:768,fps:60,bitrate:12000000)
-    for i in 0..<6 { enc.encode(img, pts:CMTime(value:Int64(i),timescale:60)) }
-    for _ in 0..<6 { guard sem.wait(timeout:.now()+2) == .success else { fatalError("encoder timeout") } }
+    try enc.start(width: 1024, height: 768, fps: 60, bitrate: 12_000_000, allowHardware: allowHardware)
+    // No follow-up capture on a static desktop. The first frame must stand alone.
+    enc.encode(img, pts: .zero)
+    guard sem.wait(timeout: .now() + 2) == .success else {
+        fatalError("static first frame timeout (allowHardware=\(allowHardware))")
+    }
+    for i in 1..<6 { enc.encode(img, pts: CMTime(value: Int64(i), timescale: 60)) }
+    for _ in 1..<6 { guard sem.wait(timeout: .now() + 2) == .success else { fatalError("encoder timeout") } }
     enc.forceKeyframeNow()
     guard sem.wait(timeout:.now()+2) == .success else { fatalError("replay timeout") }
     enc.forceKeyframe()
@@ -49,4 +54,10 @@ for attempt in 1...3 {
     guard sem.wait(timeout:.now()+2) == .success else { fatalError("control timeout") }
     enc.stop()
     precondition(sequence == 8)
+}
+
+for hardware in [true, false] {
+    for attempt in 1...3 {
+        try verifyReplay(allowHardware: hardware, attempt: attempt)
+    }
 }
