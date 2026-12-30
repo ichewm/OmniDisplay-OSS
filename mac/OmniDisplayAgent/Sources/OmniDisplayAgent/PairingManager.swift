@@ -231,7 +231,11 @@ final class PairingManager: @unchecked Sendable {
             AgentLog.shared.info("pair", "second channel verified against active session")
         } else {
             guard allowRead else { return nil }
-            guard tokens.read(device.credentialAccount) == token else { return .needsApproval }
+            guard let saved = tokens.read(device.credentialAccount) else {
+                AgentLog.shared.info("pair", "saved credential unavailable, requesting explicit approval")
+                return .needsApproval
+            }
+            guard saved == token else { return .needsApproval }
         }
         return .trusted(candidate)
     }

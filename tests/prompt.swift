@@ -3,6 +3,12 @@ import AppKit
 @MainActor
 func checkApproval() {
     _ = NSApplication.shared
+    let virtual: UInt32 = 0x4F44
+    for order: [UInt32] in [[virtual, 7, 9], [7, virtual], [7, 9, virtual]] {
+        precondition(PairingPrompt.approvalScreen(order, vendor: { $0 }) == 7)
+    }
+    precondition(PairingPrompt.approvalScreen([virtual], vendor: { $0 }) == nil)
+    precondition(PairingPrompt.approvalScreen([7], vendor: { _ in nil }) == nil)
     let alert = PairingPrompt.make(name: "Test", source: "WiFi")
     alert.layout()
     for scope in ["虚拟屏", "触控笔", "右键", "远程键盘输入已禁用"] {
@@ -19,6 +25,13 @@ func checkApproval() {
     print("  ✅ pairing Return and dismissal reject once, explicit grants and blacklist")
 }
 MainActor.assumeIsolated { checkApproval() }
+
+// Check only this test process's interaction policy. Never access user items.
+import Security
+precondition(PairKeychain.noninteractive)
+var canPrompt = DarwinBoolean(true)
+precondition(SecKeychainGetUserInteractionAllowed(&canPrompt) == errSecSuccess && !canPrompt.boolValue)
+print("  ✅ Mac pairing disables system prompts and skips the virtual display even when primary")
 let suite = "OmniDisplayInputTests." + UUID().uuidString
 let prefs = UserDefaults(suiteName: suite)!
 defer { prefs.removePersistentDomain(forName: suite) }
@@ -139,6 +152,38 @@ func checkDuplicatePrompts() {
 }
 checkDuplicatePrompts()
 print("  ✅ duplicate route cannot cancel or inherit another approval")
+
+func checkReentry() {
+    let store = TestTokens()
+    let manager = PairingManager(store: prefs, tokens: store)
+    let id = UUID().uuidString
+    let original = manager.trust(fingerprint: id, name: "Pad")!
+    let queue = DispatchQueue(label: "test.reentry")
+    let worker = DispatchQueue(label: "test.reentry.io")
+    let approval = DispatchSemaphore(value: 0)
+    store.readable = false
+    store.available = false
+    queue.sync {
+        manager.verify(fingerprint: id, token: original, name: "Pad", on: queue,
+                       worker: worker, current: { true }, active: { nil }) { verdict in
+            guard case .needsApproval = verdict else { fatalError("unreadable credential silently accepted or stalled") }
+            approval.signal()
+        }
+    }
+    precondition(approval.wait(timeout: .now() + 2) == .success)
+    precondition(manager.trust(fingerprint: id, name: "Pad") == nil)
+    precondition(Array(store.items.values) == [original])
+    store.available = true
+    store.readable = true
+    let replacement = manager.trust(fingerprint: id, name: "Pad")!
+    guard case .trusted = manager.check(fingerprint: id, token: replacement, name: "Pad"),
+          case .needsApproval = manager.check(fingerprint: id, token: original, name: "Pad")
+    else { fatalError("remembering a new grant must replace the previous credential") }
+    manager.remove(fingerprint: id)
+    manager.drainCredentials()
+}
+checkReentry()
+print("  ✅ reconnect requires explicit approval when silent verification fails and preserves trust on failed save")
 
 func checkCredentialTimeout(write: Bool) {
     let store = BlockingStore()

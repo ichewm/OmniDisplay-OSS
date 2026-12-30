@@ -30,15 +30,35 @@ enum PairingPrompt {
         }
     }
 
+    // The user can designate the virtual display as the main screen.
+    // It has no visible content on the receiver until approval succeeds.
+    static func approvalScreen<Screen>(_ screens: [Screen], vendor: (Screen) -> UInt32?) -> Screen? {
+        screens.first { screen in
+            guard let id = vendor(screen) else { return false }
+            return id != 0x4F44
+        }
+    }
+
     static func present(name: String, source: String, current: @escaping @Sendable () -> Bool) -> PairingManager.ApprovalResult {
         guard current(), NSApp.modalWindow == nil else { return .rejectOnce }
-        let alert = make(name: name, source: source)
-        alert.window.center()
-        if let screen = NSScreen.screens.first {
-            let area = screen.visibleFrame
-            let size = alert.window.frame.size
-            alert.window.setFrameOrigin(NSPoint(x: area.midX - size.width / 2, y: area.midY - size.height / 2))
+        guard let screen = approvalScreen(NSScreen.screens, vendor: { screen in
+            guard let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
+            else { return nil }
+            return CGDisplayVendorNumber(id)
+        }) else {
+            AgentLog.shared.warn("pair", "no local display available for approval")
+            return .rejectOnce
         }
+        let alert = make(name: name, source: source)
+        alert.layout()
+        let area = screen.visibleFrame
+        let size = alert.window.frame.size
+        let origin = NSPoint(x: area.midX - size.width / 2, y: area.midY - size.height / 2)
+        alert.window.setFrameOrigin(origin)
+        alert.window.collectionBehavior.insert(.moveToActiveSpace)
+        alert.window.level = .floating
+        NSApp.activate(ignoringOtherApps: true)
+        AgentLog.shared.info("pair", "presenting approval on local display via " + source)
         let escape = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             guard NSApp.modalWindow === alert.window, event.keyCode == 53 else { return event }
             NSApp.stopModal(withCode: .alertFirstButtonReturn)

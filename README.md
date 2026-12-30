@@ -23,11 +23,11 @@ Drag a reference window onto your iPad while you work on your Mac. Keep speaker 
 
 ## Before you build
 
-This is a self-hosted source preview. You need a Mac with full Xcode, the macOS and iOS SDKs, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and a trusted local network for first pairing. Use the same revision for both apps. There is no pre-signed installer.
+Build OmniDisplay from source and sign it for your own devices. You need a Mac with full Xcode, the macOS and iOS SDKs, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and a trusted local network for first pairing. Use the same revision for both apps. There is no pre-signed installer.
 
 | | Deployment target | Tested on |
 | --- | --- | --- |
-| Mac | macOS 13 | Apple silicon, macOS 26.6.2 |
+| Mac | macOS 13 | Apple silicon, macOS 27.2.1 |
 | Receiver | iPadOS or iOS 17 | iPad 9, iPadOS 17.6.1 |
 
 The minimum OS versions and physical iPhones still need testing. Virtual displays rely on private macOS APIs that may change across OS updates.
@@ -73,7 +73,7 @@ If the picture stalls, touch pauses until a fresh image is displayed. Resume any
 
 ## Development
 
-- [Changes in 0.10](CHANGELOG.md) and current hardware limitations.
+- [Changes in 0.10 · Build 23](CHANGELOG.md) and current hardware limitations.
 
 - [Architecture and source map](docs/architecture.md) covers the display helper, transport switch and input path.
 - [Contributing and tests](CONTRIBUTING.md) explains local checks, hardware tests and reporting a bug. Start with `bash tests/run-tests.sh` on a Mac with Python 3.

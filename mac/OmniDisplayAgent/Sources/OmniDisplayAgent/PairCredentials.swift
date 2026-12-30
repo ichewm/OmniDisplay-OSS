@@ -12,14 +12,27 @@ protocol TokenStore {
 struct PairKeychain: TokenStore {
     let service: String
 
-    private func query(_ account: String) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: service,
-         kSecAttrAccount as String: account]
+    #if os(macOS)
+    // The file-based macOS Keychain can still show SecurityAgent when an
+    // LAContext disallows interaction. The dialog can land on the unviewable
+    // virtual display and survive a cancelled request. Opt this process out
+    // once, before any lookup, migration, replacement or background cleanup.
+    static let noninteractive = SecKeychainSetUserInteractionAllowed(false) == errSecSuccess
+    #endif
+
+    private func query(_ account: String) -> [String: Any]? {
+        #if os(macOS)
+        guard Self.noninteractive else { return nil }
+        #endif
+        return [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account
+        ]
     }
 
     func read(_ account: String) -> String? {
-        var request = query(account)
+        guard var request = query(account) else { return nil }
         request[kSecReturnData as String] = true
         var item: CFTypeRef?
         guard SecItemCopyMatching(request as CFDictionary, &item) == errSecSuccess,
@@ -28,8 +41,7 @@ struct PairKeychain: TokenStore {
     }
 
     func write(_ token: String, for account: String) -> Bool {
-        guard !token.isEmpty else { return false }
-        let request = query(account)
+        guard !token.isEmpty, let request = query(account) else { return false }
         let attrs: [String: Any] = [
             kSecValueData as String: Data(token.utf8),
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
@@ -42,7 +54,8 @@ struct PairKeychain: TokenStore {
     }
 
     func remove(_ account: String) -> Bool {
-        let status = SecItemDelete(query(account) as CFDictionary)
+        guard let request = query(account) else { return false }
+        let status = SecItemDelete(request as CFDictionary)
         return status == errSecSuccess || status == errSecItemNotFound
     }
 }

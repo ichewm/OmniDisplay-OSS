@@ -27,7 +27,7 @@ swift build -c release --package-path mac/OmniDisplayAgent
 3. Start the Mac service. Put both devices on the same trusted local network and grant Local Network permission on the receiver. Select the Mac in Nearby Macs. On the Mac approve only the device you recognize.
 4. Return, Escape and the timeout reject the request once. **This Time** grants the current connection only. **Allow & Remember** saves the credential and enables switching to a trusted USB data connection. First pairing requires Wi-Fi. To switch back, unplug the cable with Wi-Fi available.
 
-Approval lets the receiver view the virtual screen and use touch or a stylus for pointer input, including right-click and scrolling. The Mac rejects remote keyboard events. A separate macOS Keychain prompt may ask to access the saved credential. Check the requesting app before allowing it.
+Approval lets the receiver view the virtual screen and use touch or a stylus for pointer input, including right-click and scrolling. The Mac rejects remote keyboard events. If the saved credential cannot be verified silently, look for the OmniDisplay pairing dialog on a local Mac display. Confirm only your own request. Choose **Allow & Remember** to save a new credential.
 
 ## First connection
 
@@ -43,7 +43,7 @@ The receiver pauses touch during picture recovery. A low FPS reading on an uncha
 | --- | --- |
 | Service fails to start | Check the menu for the failed step. For an incomplete identity, restore the matching certificate and key together. For listener failures, check network access, Bonjour and UDP settings before retrying |
 | Mac busy or approval timed out | Disconnect the other receiver. Retry from Nearby Macs and respond to the Mac prompt within 30 seconds |
-| Cannot verify or remember a device | The Mac waits up to 10 seconds for Keychain. Verify the requesting app, unlock and retry |
+| Cannot verify or remember a device | Unlock the Mac and retry. Choose **This Time** for temporary access if the Mac cannot save a new pairing |
 | Recovering the picture | Input pauses until the receiver displays a fresh image. It requests keyframes and reconnects if needed. Restart any interrupted drag once the picture returns |
 | No Mac appears | Check Local Network permission, network isolation, firewall and the menu app. Discovery retries up to three times. Tap 重新搜索 to retry manually |
 | Permission warning | Screen Recording and Accessibility for the running build. Reopen after a permission change |

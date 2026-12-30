@@ -8,11 +8,12 @@ final class TestTokens: TokenStore {
         set { lock.withLock { records = newValue } }
     }
     var available = true
+    var readable = true
     private(set) var reads = 0
     func read(_ account: String) -> String? {
         lock.withLock {
             reads += 1
-            return records[account]
+            return readable ? records[account] : nil
         }
     }
     func write(_ token: String, for account: String) -> Bool {

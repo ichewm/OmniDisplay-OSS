@@ -263,7 +263,7 @@ final class Session: @unchecked Sendable {
                   self.shouldStayConnected, !self.usbActive else { return }
             RLog.warn("pair", "control welcome timed out")
             self.stopNow()
-            self.onState?("连接超时", false, "等待 Mac 确认超时，请检查 Mac 上的钥匙串或配对提示后重试。")
+            self.onState?("连接超时", false, "等待 Mac 确认超时，请重新连接并在 Mac 上确认配对。")
         }
         let id = UUID()
         approvalID = id
@@ -271,7 +271,7 @@ final class Session: @unchecked Sendable {
         q.asyncAfter(deadline: .now() + 3) { [weak self, weak conn] in
             guard let self, let conn, self.controlConn === conn,
                   self.approvalID == id, !self.usbActive else { return }
-            self.onState?("等待验证，请查看 Mac 上的钥匙串或配对提示…", false, nil)
+            self.onState?("等待验证，请在 Mac 上确认 OmniDisplay 配对提示…", false, nil)
         }
         q.asyncAfter(deadline: .now() + 35, execute: timeout)
     }
