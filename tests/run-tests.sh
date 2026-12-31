@@ -76,7 +76,18 @@ touch "$T/outer/private.txt"
 if bash "$archive/tests/check-source.sh" --validate-only >/dev/null 2>&1; then
     fail "a link outside the source snapshot passed validation"
 fi
+rm "$archive/README.md"
 pass "media changes and out-of-tree documentation links need review"
+
+bad_icon="$archive/ios/OmniDisplayReceiver/OmniDisplayReceiver/Assets.xcassets/AppIcon.appiconset"
+mkdir -p "$bad_icon"
+printf 'replaced icon' > "$bad_icon/icon_1024.png"
+if bash "$archive/tests/check-source.sh" --validate-only >/dev/null 2>&1; then
+    fail "unreviewed icon passed the source check"
+fi
+pass "unreviewed icon rejected"
+python3 -B tests/distribution.py
+pass "clean package inputs, bundle allowlists, output and signing guards"
 
 # Check the inputs here. check-source.sh also reads the two built apps.
 python3 - <<'PY_VERSION'
@@ -89,6 +100,12 @@ assert re.fullmatch(r'MARKETING_VERSION = \d+(?:\.\d+){1,2}\nCURRENT_PROJECT_VER
 for folder, config in [('mac/OmniDisplayApp', 'Mac'), ('ios/OmniDisplayReceiver', 'Receiver')]:
     project = Path(folder)
     spec = (project / 'project.yml').read_text()
+    assert 'ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon' in spec
+    if config == "Mac":
+        assert "excludes: [AppIcon.icns]" in spec, "Legacy icons can overwrite the compiled catalog"
+    icon = project / project.name / 'Assets.xcassets/AppIcon.appiconset'
+    assert (icon / 'icon_1024.png').is_file()
+    assert 'icon_1024.png' in (icon / 'Contents.json').read_text()
     for kind in ['Debug', 'Release']:
         assert f'{kind}: ../../Config/{config}.xcconfig' in spec
     assert not re.search(r'^\s*(DEVELOPMENT_TEAM|PRODUCT_BUNDLE_IDENTIFIER|MARKETING_VERSION|CURRENT_PROJECT_VERSION):', spec, re.M)

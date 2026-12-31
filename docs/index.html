@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Turn your iPad into a second Mac display over USB or Wi-Fi. Try the interactive demo and build OmniDisplay from source."
+      content="Turn your iPad into a second Mac display over USB or Wi-Fi. Try the interactive demo and choose an installation path."
     />
     <meta name="theme-color" content="#faf9f5" />
     <meta property="og:title" content="OmniDisplay · A second Mac display on your iPad" />
@@ -50,7 +50,7 @@
     <main>
       <section class="hero">
         <a class="edition" href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/CHANGELOG.md"
-          ><i></i> <span data-zh="0.10 · 构建 23">0.10 · Build 23</span>
+          ><i></i> <span data-zh="0.10.1 · 构建 24">0.10.1 · Build 24</span>
           <svg aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <h1>
@@ -65,7 +65,7 @@
         </p>
         <div class="ctas">
           <a class="primary" href="#setup"
-            ><span data-zh="从源码安装">Build from source</span
+            ><span data-zh="安装方式">Get started</span
             ><svg aria-hidden="true"><use href="#arrow" /></svg
           ></a>
           <a href="#demo" data-zh="试试拖动窗口 ↓">Try the demo ↓</a>
@@ -152,13 +152,22 @@
       </section>
       <section id="setup">
         <div class="eyebrow" data-zh="准备安装">GET STARTED</div>
-        <h2 data-zh="从同一份源码构建两端。">One checkout, two apps.</h2>
-        <p
-          data-zh="需要完整的 Xcode、macOS 和 iOS SDK、XcodeGen。项目面向 macOS 13 和 iPadOS 17 起的设备。提供源码，需要使用自己的开发团队为 iPad 签名。"
-        >
-          Bring Xcode with both SDKs and XcodeGen. The targets are macOS 13+ and iPadOS 17+. This is a source
-          build. Sign the receiver with your own development team in Xcode.
+        <h2 data-zh="两台设备，选同一个版本。">One version for both devices.</h2>
+        <p data-zh="适用于 macOS 13 和 iPadOS 17 起的设备。选择下方任一种安装方式，在可信局域网里完成首次配对。">
+          Targeting macOS 13+ and iPadOS 17+. Choose a setup path, then pair on a trusted network.
         </p>
+        <div class="paths">
+          <article>
+            <h3 data-zh="使用预编译包">Use release assets</h3>
+            <p data-zh="有附件时下载 Mac ZIP 和 iPad IPA。校验后分别签名。Mac 应用未经 Apple 公证。">Look for a Mac ZIP and iPad IPA. Verify and sign both locally. The Mac app is unnotarized.</p>
+            <a id="package-link" href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/docs/packages.md" data-zh="查看签名步骤 →">Signing guide →</a>
+          </article>
+          <article>
+            <h3 data-zh="从源码构建">Build from source</h3>
+            <p data-zh="只有源码时，准备 Xcode、两个平台的 SDK 和 XcodeGen。复制下方命令生成工程。">For source-only releases, use Xcode with both SDKs and XcodeGen. Generate both projects with the commands below.</p>
+            <a id="setup-link" href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/docs/06-quickstart.md" data-zh="安装与排障 →">Setup and troubleshooting →</a>
+          </article>
+        </div>
         <div class="terminal">
           <pre><code>git clone https://github.com/ichewm/OmniDisplay-OSS.git
 cd OmniDisplay-OSS
@@ -170,9 +179,8 @@ bash tools/setup.sh</code></pre>
         <div class="guides">
           <a
             class="primary"
-            id="setup-link"
-            href="https://github.com/ichewm/OmniDisplay-OSS/blob/main/docs/06-quickstart.md"
-            ><span data-zh="中文安装与排障">Open setup guide</span
+            href="https://github.com/ichewm/OmniDisplay-OSS/releases"
+            ><span data-zh="查看发布版本">View releases</span
             ><svg aria-hidden="true"><use href="#arrow" /></svg
           ></a>
           <a

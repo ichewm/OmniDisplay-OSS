@@ -14,6 +14,7 @@ targets:
     platform: macOS
     settings:
       base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_APP_SANDBOX: false
         ENABLE_HARDENED_RUNTIME: false
         INFOPLIST_FILE: OmniDisplayApp/Info.plist
@@ -22,6 +23,7 @@ targets:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_MODE
     sources:
     - path: OmniDisplayApp
+      excludes: [AppIcon.icns]
     - excludes:
       - main.swift
       path: ../OmniDisplayAgent/Sources/OmniDisplayAgent

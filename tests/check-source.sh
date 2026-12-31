@@ -32,7 +32,14 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-# Only reviewed UI captures are exempt from the UTF-8 source checks.
+ICONS = {
+    "mac/OmniDisplayApp/OmniDisplayApp/Assets.xcassets/AppIcon.appiconset/icon_1024.png":
+        "7a68853302217a7607e276600cc56fb749bd44868482f7cad133caa4e07b1084",
+    "ios/OmniDisplayReceiver/OmniDisplayReceiver/Assets.xcassets/AppIcon.appiconset/icon_1024.png":
+        "cf43f21c193fd74d7c27730ff93763d307e496e9bd2ce260fa91f6b10a32e64f",
+}
+
+# Only reviewed icons and UI captures are exempt from the UTF-8 source checks.
 media = {
     'docs/media/handoff.gif': '498556b6404736d4864d95368055e81682b690b427f59bbf7f640b8732540d9c',
     'docs/media/menu.png': 'ffab5ac51b4983699e6e5a8028590db03c489d210fae83894007bc11128a9ca2',
@@ -46,6 +53,9 @@ for p in Path('.').rglob('*'):
     assert p.parts[0] in roots, p
     assert not p.name.endswith(('.local.xcconfig', '.xcodeproj', '.app', '.p12', '.cer', '.pem', '.mobileprovision', '.log', '.key', '.env')), p
     if not p.is_file():
+        continue
+    if str(p) in ICONS:
+        assert sha256(p.read_bytes()).hexdigest() == ICONS[str(p)], p
         continue
     if p.parts[:2] == ('docs', 'media'):
         assert sha256(p.read_bytes()).hexdigest() == media.get(str(p)), p
@@ -91,5 +101,11 @@ for bundle, identifier in [
     assert info['CFBundleIdentifier'] == identifier, bundle
     assert info['CFBundleShortVersionString'] == versions['MARKETING_VERSION'], bundle
     assert info['CFBundleVersion'] == versions['CURRENT_PROJECT_VERSION'], bundle
+    if identifier == 'io.omnidisplay.app':
+        assert info.get('CFBundleIconName') == 'AppIcon', bundle
+        assert (root / bundle / 'Resources/AppIcon.icns').is_file(), bundle
+    else:
+        assert info['CFBundleIcons~ipad']['CFBundlePrimaryIcon']['CFBundleIconName'] == 'AppIcon', bundle
+        assert (root / bundle / 'Assets.car').is_file(), bundle
     print(f"Verified {identifier} {info['CFBundleShortVersionString']} ({info['CFBundleVersion']})")
 PY

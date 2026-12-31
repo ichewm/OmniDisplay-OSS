@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://ichewm.github.io/OmniDisplay-OSS/?lang=en#demo"><b>Try the demo</b></a> ·
   <a href="https://ichewm.github.io/OmniDisplay-OSS/?lang=zh#demo"><b>中文体验</b></a> ·
+  <a href="https://github.com/ichewm/OmniDisplay-OSS/releases">Releases</a> ·
   <a href="docs/06-quickstart.md">Build and pair</a> ·
   <a href="docs/quickstart-zh.md">中文安装指南</a>
 </p>
@@ -21,9 +22,16 @@
 
 Drag a reference window onto your iPad while you work on your Mac. Keep speaker notes next to a presentation, or put a live preview beside your editor. Tap, drag and scroll directly on the extra screen.
 
-## Before you build
+## Choose how to install
 
-Build OmniDisplay from source and sign it for your own devices. You need a Mac with full Xcode, the macOS and iOS SDKs, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and a trusted local network for first pairing. Use the same revision for both apps. There is no pre-signed installer.
+| Path | What you need |
+| --- | --- |
+| [Release assets](docs/packages.md) · [免编译安装](docs/packages-zh.md) | Matching Mac ZIP and iPad IPA, a local Mac signing identity and a way to sign the IPA for your iPad. |
+| [Source](docs/06-quickstart.md) · [源码安装](docs/quickstart-zh.md) | Xcode and XcodeGen. Use this path for source-only releases including v0.10.0. |
+
+Check [Releases](https://github.com/ichewm/OmniDisplay-OSS/releases) for available files. Both packages are **unsigned**. The Mac app is unnotarized. Verify the checksums before signing. 两端预编译附件需要自行签名，请先核对校验值。
+
+Use the same version for both apps and a trusted local network for first pairing.
 
 | | Deployment target | Tested on |
 | --- | --- | --- |
@@ -32,7 +40,7 @@ Build OmniDisplay from source and sign it for your own devices. You need a Mac w
 
 The minimum OS versions and physical iPhones still need testing. Virtual displays rely on private macOS APIs that may change across OS updates.
 
-## Get a picture
+## Build from source
 
 Clone the source and generate both Xcode projects. If you [downloaded the ZIP](https://github.com/ichewm/OmniDisplay-OSS/archive/refs/heads/main.zip), run only the last command from the extracted folder.
 
@@ -73,7 +81,7 @@ If the picture stalls, touch pauses until a fresh image is displayed. Resume any
 
 ## Development
 
-- [Changes in 0.10 · Build 23](CHANGELOG.md) and current hardware limitations.
+- [Changelog](CHANGELOG.md) and current hardware limitations.
 
 - [Architecture and source map](docs/architecture.md) covers the display helper, transport switch and input path.
 - [Contributing and tests](CONTRIBUTING.md) explains local checks, hardware tests and reporting a bug. Start with `bash tests/run-tests.sh` on a Mac with Python 3.

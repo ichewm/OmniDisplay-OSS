@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1 · Build 24
+
+- Added the project icon to both public Xcode projects and pinned the reviewed images in source checks.
+- Added unsigned receiver IPA and universal Mac ZIP packaging, archive validation and local signing instructions in [English](docs/packages.md) and [Chinese](docs/packages-zh.md).
+- Added a release workflow with artifact-only runs by default and an explicit draft option. No change to the streaming protocol or input behavior.
+
 ## 0.10.0 · Build 23
 
 Build the Mac menu app and iPad receiver from the same source. Both report version 0.10 (23). See the [English guide](docs/06-quickstart.md) or [中文安装指南](docs/quickstart-zh.md) for signing and pairing.

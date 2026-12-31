@@ -2,6 +2,10 @@
 
 [Interactive demo](https://ichewm.github.io/OmniDisplay-OSS/?lang=en#demo) · [中文安装与排障](quickstart-zh.md)
 
+**Already have a ZIP and IPA?** [Verify and sign the packages](packages.md), then skip to [first connection](#first-connection). For releases without those files, continue below.
+
+## Build from source
+
 Run commands from the repository root. Install full Xcode with the macOS and iOS SDKs, open it once to finish component setup, then install [XcodeGen](https://github.com/yonaskolb/XcodeGen). With Homebrew, use `brew install xcodegen`. Python 3 is needed for the tests.
 
 ```bash

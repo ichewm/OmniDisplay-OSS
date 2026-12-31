@@ -32,3 +32,11 @@ The two preview assets contain sample data. If replacing them, review every fram
 ## Device checks for transport or input changes
 
 Start with the same revision on both ends. Pair over a trusted LAN. Verify one-finger click and drag, two-finger scroll and right-click. Unplug USB, wait for the picture and repeat on Wi-Fi. Rotate, reconnect the cable and verify that releasing a drag releases the pointer. Try Stop Service, restart, then Quit during an active stream. Check that the extra display disappears.
+
+## Prepare release assets
+
+1. Update both values in [Version.xcconfig](Config/Version.xcconfig) and review the [release notes](docs/release.md), changelog and site version. Inspect both app icons before changing any pinned checksums.
+2. On a Mac, run `python3 tools/package.py ../OmniDisplay-dist` with a new output directory. Use `--target ios` or `--target mac` for one platform. It builds from the working tree, ignores local signing files, verifies the unpacked bundles and creates a checksum list. Keep provisioning profiles and signed test copies outside the repository.
+3. Test the exact ZIP and IPA using [the package guide](docs/packages.md). Repeat if rebuilding. Record the tested hardware, permission prompts, pairing, frame delivery and clean quit.
+4. The [package workflow](.github/workflows/package.yml) tests the checkout and adds a source ZIP and release notes to the workflow artifact. A version tag or manual run builds artifacts only by default. Inspect those files before distribution. Never include development certificates or profiles.
+5. For an approved existing tag, run the workflow on that tag with `draft_release` enabled. The draft job has no checkout and requires a matching tag. It creates a new draft, leaving published releases untouched. Verify the actual draft attachments before publishing manually.

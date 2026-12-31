@@ -2,9 +2,11 @@
 
 [在线拖动窗口体验](https://ichewm.github.io/OmniDisplay-OSS/?lang=zh#demo) · [English setup](06-quickstart.md) · [项目首页](../README.md)
 
-用 iPad 作为 Mac 扩展屏。两端从同一份源码构建，先在可信局域网配对，再接 USB 数据线。此版本不提供预签名安装包。项目采用 [MIT 许可证](../LICENSE)。
+用 iPad 作为 Mac 扩展屏。两端使用同一版本，先在可信局域网配对，再接 USB 数据线。此版本不提供预签名安装包。项目采用 [MIT 许可证](../LICENSE)。
 
 [![Mac 与 iPad 并排显示山景，点击体验拖动窗口](site/display.svg)](https://ichewm.github.io/OmniDisplay-OSS/?lang=zh#demo)
+
+**已经下载 Mac ZIP 和 iPad IPA？** 先按[免编译安装指南](packages-zh.md)校验并签名，随后跳到[首次连接](#3-首次连接)。只有源码包时，从下面第一步开始。
 
 ## 1. 准备工具
 

@@ -449,6 +449,37 @@ figcaption {
 #setup p {
   color: var(--muted);
 }
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+  margin: 28px auto 0;
+  text-align: left;
+}
+.paths article {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.paths h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.paths p {
+  font-size: 15px;
+  margin: 10px 0 18px;
+}
+.paths a {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+}
+.paths a:hover {
+  text-decoration: underline;
+}
 .terminal {
   border-radius: 15px;
   text-align: left;

@@ -7,6 +7,8 @@ const copy = document.querySelector('#copy-command');
 const language = document.querySelector('#language');
 const setupLink = document.querySelector('#setup-link');
 const englishGuide = setupLink.href;
+const packageLink = document.querySelector('#package-link');
+const englishPackages = packageLink.href;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const translations = [...document.querySelectorAll('[data-zh]')].map((el) => [el, el.textContent]);
 let chinese = (new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh');
@@ -31,6 +33,7 @@ function translate() {
   language.lang = chinese ? 'en' : 'zh';
   for (const [el, english] of translations) el.textContent = chinese ? el.dataset.zh : english;
   setupLink.href = chinese ? englishGuide.replace('06-quickstart.md', 'quickstart-zh.md') : englishGuide;
+  packageLink.href = chinese ? englishPackages.replace('packages.md', 'packages-zh.md') : englishPackages;
   updateMoveLabel();
 }
 
